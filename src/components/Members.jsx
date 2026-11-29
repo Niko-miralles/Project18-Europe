@@ -126,11 +126,11 @@ const Members = ({ onApply }) => {
 
   return (
     <section className="members" id="members">
-      <p className="members-eyebrow">Our members</p>
+      <p className="members-eyebrow">Who’s applying</p>
       <h2>
         The kind of people you’ll be <em>building with.</em>
       </h2>
-      <p className="members-lead">Founders under 18, already building real companies across Europe.</p>
+      <p className="members-lead">Founders under 18 who have already applied, building real companies across Europe.</p>
 
       <div className="members-carousel">
         <button
@@ -138,7 +138,7 @@ const Members = ({ onApply }) => {
           className="members-arrow is-left"
           onClick={() => goTo(active - 1)}
           disabled={active === 0}
-          aria-label="Previous members"
+          aria-label="Previous applicants"
         >
           <Arrow dir="left" />
         </button>
@@ -147,7 +147,7 @@ const Members = ({ onApply }) => {
           className="members-arrow is-right"
           onClick={() => goTo(active + 1)}
           disabled={active >= positions - 1}
-          aria-label="Next members"
+          aria-label="Next applicants"
         >
           <Arrow dir="right" />
         </button>
