@@ -6,7 +6,7 @@ const PARTNERS_URL = `${SITE}/sponsors`;
 const IMG = `${SITE}/briefing`;
 
 const SUBJECT = 'From launching rockets at 14 to putting AI in orbit at 16';
-const PREHEADER = 'The Friday Briefing #001: Federico Fassio, 16, wants satellites to send ships an answer, not raw data.';
+const PREHEADER = 'The Friday Briefing #001: meet Federico Fassio, a 16-year-old from Turin who builds things that have to work on their own.';
 
 const SANS = "Inter,-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const INK = '#111111';
@@ -22,21 +22,23 @@ const label = text =>
 const h2 = text =>
   `<h2 class="h2" style="margin:0 0 20px;font-family:${SANS};font-size:25px;line-height:1.25;font-weight:700;letter-spacing:-0.5px;color:${INK}">${text}</h2>`;
 const spacer = h => `<div style="height:${h}px;line-height:${h}px;font-size:0">&nbsp;</div>`;
+const strong = text => `<strong style="color:${INK};font-weight:600">${text}</strong>`;
 
 const photo = (file, alt, caption, ratio) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 32px"><tr><td align="center">
 <img src="${IMG}/${file}" width="520" height="${Math.round(520 * ratio)}" alt="${alt}" style="display:block;margin:0 auto;width:100%;max-width:520px;height:auto;border:0;border-radius:10px">
 </td></tr><tr><td align="center" style="padding-top:10px;font-family:${SANS};font-size:13px;line-height:1.5;color:${MUTED}">${caption}</td></tr></table>`;
 
-const quote = text => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 32px"><tr>
+const quote = text => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 36px"><tr>
 <td style="border-left:3px solid ${INK};padding:2px 0 2px 20px;font-family:${SANS};font-size:21px;line-height:1.45;font-weight:600;letter-spacing:-0.3px;color:${INK}">${text}</td></tr></table>`;
 
-const milestone = (age, text, last) => `<tr>
-<td valign="top" width="64" style="padding-right:12px;padding-left:0;padding-top:0;padding-bottom:${last ? 0 : 16}px;font-family:${SANS};font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-0.5px;color:${INK}">${age}</td>
-<td valign="top" style="padding:3px 0 ${last ? 0 : 16}px;font-family:${SANS};font-size:15px;line-height:1.55;color:${BODY}">${text}</td></tr>`;
+const tier = (name, price, perk, last) => `<tr><td style="padding:14px 0;${last ? '' : `border-bottom:1px solid ${LINE};`}font-family:${SANS}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td style="font-size:15px;font-weight:700;color:${INK}">${name}</td>
+<td align="right" style="font-size:14px;font-weight:600;color:${INK};white-space:nowrap">${price}</td></tr>
+<tr><td colspan="2" style="padding-top:4px;font-size:14px;line-height:1.5;color:${BODY}">${perk}</td></tr></table></td></tr>`;
 
-const metric = (value, text) => `<td valign="top" width="33%" align="center" style="padding:18px 6px">
-<div style="font-family:${SANS};font-size:26px;line-height:1;font-weight:700;letter-spacing:-0.8px;color:${INK}">${value}</div>
-<div style="padding-top:8px;font-family:${SANS};font-size:12px;line-height:1.4;color:${MUTED}">${text}</div></td>`;
+const button = (href, text, solid) =>
+  `<a href="${href}" style="display:block;margin:0 0 10px;padding:15px 20px;border-radius:10px;border:1px solid ${INK};background:${solid ? INK : '#ffffff'};color:${solid ? '#ffffff' : INK};font-family:${SANS};font-size:15px;font-weight:600;text-align:center;text-decoration:none">${text}</a>`;
 
 const stat = (value, text) => `<td valign="top" width="50%" style="padding:10px 10px 10px 0;font-family:${SANS};font-size:13px;line-height:1.45;color:${MUTED}">
 <strong style="color:${INK};font-weight:600">${value}</strong> ${text}</td>`;
@@ -73,60 +75,58 @@ a{color:${INK}}
 
 <tr><td class="pad" style="padding:44px 40px 12px">
   <h1 class="title" style="margin:0 0 16px;font-family:${SANS};font-size:38px;line-height:1.12;font-weight:800;letter-spacing:-1.2px;color:${INK}">From launching rockets at 14 to putting AI in orbit at 16</h1>
-  <p style="margin:0 0 18px;font-family:${SANS};font-size:18px;line-height:1.55;color:${MUTED}">Federico Fassio wants satellites to tell ships where to go, not just send pictures home.</p>
+  <p style="margin:0 0 18px;font-family:${SANS};font-size:18px;line-height:1.55;color:${MUTED}">Meet Federico Fassio, a 16-year-old from Turin who builds things that have to work on their own.</p>
   <p style="margin:0 0 28px;font-family:${SANS};font-size:13px;font-weight:600;letter-spacing:0.4px;color:${INK}">3 min read</p>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="height:1px;line-height:1px;font-size:0;background:${LINE}">&nbsp;</td></tr></table>
   ${spacer(32)}
   ${p('Welcome to the first Project18 Friday Briefing.')}
-  ${p('Every Friday, I’ll introduce you to one exceptional European founder under 18: what they’re building, what they’ve already shipped, and why I think they’re worth your attention.')}
-  ${p(`<strong style="color:${INK}">One founder. Three minutes. Every Friday.</strong>`)}
+  ${p('Every Friday, I’ll introduce you to one exceptional European founder under 18: who they are, what they’ve already built, and why I think they’re worth your attention.')}
+  ${p(strong('One founder. Three minutes. Every Friday.'))}
 
-  ${photo('001-esa-hackathon.jpg', 'Federico and the IceRoute team at ESA', 'The IceRoute team at ESA Φ-lab in Frascati.', 668 / 1120)}
+  ${photo('001-esa-hackathon.jpg', 'Federico and his team at ESA', 'Federico and his team at ESA Φ-lab in Frascati.', 668 / 1120)}
 
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${CARD}" style="background:${CARD};border:1px solid ${LINE};border-radius:12px"><tr><td style="padding:24px 22px">
-    <div style="font-family:${SANS};font-size:12px;font-weight:700;letter-spacing:2.6px;color:${INK}">FEDERICO FASSIO</div>
-    <div style="padding:6px 0 22px;font-family:${SANS};font-size:14px;color:${MUTED}">16 &nbsp;·&nbsp; Turin, Italy &nbsp;·&nbsp; Space Eagle</div>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-      ${milestone('14', 'Builds his first rocket, at his desk.')}
-      ${milestone('15', 'Designs Seeker-One in simulation, the first rocket of his Seeker programme.')}
-      ${milestone('16', '1st place at ESA Φ-lab’s EO Makerspace Hackathon with IceRoute.')}
-      ${milestone('Now', 'Egida, built on IceRoute, is selected by Silicon Valley Study Tour.', true)}
-    </table>
-  </td></tr></table>
+  ${label('Who he is')}
+  ${h2('16, from Turin, and already shipping')}
+  ${p('Federico Fassio is 16 and studies at Liceo Scientifico Galileo Ferraris in Turin. Ask him what he does and he keeps it simple: “I build things that have to work on their own.”')}
+  ${p('Almost everything you’re about to read, he did at 16, alongside school.')}
 
-  ${label('The problem')}
-  ${h2('Ice charts arrive hours late')}
-  ${p('The Arctic is a map that won’t sit still. Sea ice shifts from week to week, so the shortest line on the chart is rarely the route a ship can actually take.')}
-  ${p('Ships rely on ice charts built from satellite radar. But today the satellite sees the ice, sends tens of megabytes of raw data to the ground, and the scene is processed there. By the time the chart reaches the bridge, it’s hours old.')}
-
-  ${label('What he’s building')}
-  ${h2('Send the answer, not the data')}
-  ${p('Federico’s project, IceRoute, moves that step into orbit. A 2 MB neural network runs on the satellite, reads the radar scene and maps the ice. It then applies the IMO’s POLARIS rules to work out where a specific ship is allowed to go, and computes the fastest legal route.')}
-  ${p(`Instead of 55 MB of radar, the satellite sends down 148 KB: the ice map and the route. <strong style="color:${INK}">The route alone is 431 bytes.</strong>`)}
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINE};border-bottom:1px solid ${LINE};margin:4px 0 32px"><tr>
-    ${metric('90.6%', 'ice/water accuracy')}${metric('439:1', 'less data sent down')}${metric('2 MB', 'AI model on board')}
-  </tr></table>
-  ${photo('001-teenventures-iceroute.jpg', 'IceRoute console on stage', 'Presenting the IceRoute console at TeenVentures Demo Night.', 629 / 1120)}
-  ${p('The next step is Egida. It takes the same ice map and looks for the route that burns the least fuel rather than the shortest one, with the result in hours, tonnes of fuel, CO₂ and EU ETS cost. It was selected by Silicon Valley Study Tour at their hackathon in Verbania.')}
-
-  ${label('How he got here')}
-  ${h2('Built, flown, recovered')}
-  ${p('Federico built his first rocket at 14, on his desk. A year later came Seeker-One, designed in simulation. Seeker-II now carries a flight computer he designed himself, with live radio telemetry.')}
+  ${label('Where it started')}
+  ${h2('A rocket on his desk at 14')}
+  ${p('Federico built his first rocket at 14, at his desk. It wasn’t a one-off. It turned into the Seeker programme: rockets he designs in simulation, instruments, flies and recovers.')}
+  ${p('By Seeker-II, he was flying a flight computer he had designed himself, with live radio telemetry.')}
   ${photo('001-seeker-ii-scrivania.jpg', 'Seeker-II rocket on a desk', 'Seeker-II, with Seeker-One behind it.', 840 / 1120)}
-  ${p('Today he’s project manager of the CubeSat projects at Space Eagle, a student rocketry team in Turin that builds everything in house, from propulsion to avionics. After the ESA win, he wrote IceRoute’s entire software stack on his own: around 25,000 lines of Python and more than 600 tests.')}
-  ${p('Alongside school, he co-founded YET, a 150-member club for young builders from Turin to Rome, and has passed 10 million views documenting what he builds online. He’s also one of the first founders selected into Project18 Europe.')}
+
+  ${label('What he’s doing now')}
+  ${h2('From rockets to satellites')}
+  ${p('In February 2026 he joined Space Eagle, a student rocketry team in Turin that builds everything in house, from propulsion to avionics. Six months later, he was running both of its CubeSat projects.')}
+  ${p(`One of them, IceRoute, puts AI on a satellite to map Arctic sea ice and send ships a ready-made route instead of raw radar data. With it, his team took ${strong('1st place at ESA Φ-lab’s EO Makerspace Hackathon')}.`)}
+  ${p('Then he did what most people wouldn’t: he wrote the entire software stack on his own. Around 25,000 lines of Python and more than 600 tests.')}
+
+  ${label('Beyond the lab')}
+  ${h2('He brings people with him')}
+  ${p('Federico doesn’t build alone. He co-founded YET, a club for young people who are building something, now 150 members from Turin to Rome. He also co-founded EdUnity, a free AI study platform for students with learning disabilities, with more than a thousand users and 2nd place nationally at Fin4Teen.')}
+  ${photo('001-yet-palco.jpg', 'Federico on stage at a YET evening', 'Opening a YET evening.', 825 / 1100)}
+  ${p('He came 2nd at hackTurin with a project four of them built in a weekend, and has passed 10 million views documenting what he builds online. He’s also one of the first founders selected into Project18 Europe.')}
 
   ${label('Why we’re watching')}
-  ${h2('He measures everything')}
-  ${p('Plenty of teenagers are interested in space. Very few write down every engineering decision next to the measurement that settled it.')}
-  ${p('What stands out is the progression: a rocket on a desk at 14, his own flight computer, then an ESA-winning system aimed at a specific industrial problem at 16. He starts from a real physical problem and keeps going until something runs.')}
-  ${p('To be clear, it’s early. IceRoute hasn’t flown yet, Egida’s fuel figures are modelled assumptions rather than measurements, and the commercial case still has to be proven.')}
+  ${h2('A rare combination')}
+  ${p('Plenty of teenagers are interested in space. Very few build the hardware, write the software and get other people to build with them.')}
+  ${p('What stands out about Federico is how he works. He starts from a real physical problem, keeps going until something runs, and writes down every engineering decision next to the measurement that settled it.')}
+  ${p('To be clear, it’s early. IceRoute hasn’t flown yet, and none of his projects has proven a commercial path.')}
   ${p('That’s exactly why he opens this series.')}
   ${quote('The point of this briefing isn’t to introduce founders once their success is obvious. It’s to find them while their stories are still being written.')}
 
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${CARD}" style="background:${CARD};border:1px solid ${LINE};border-radius:12px;margin:0 0 8px"><tr><td style="padding:22px">
-    <div style="font-family:${SANS};font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-0.3px;color:${INK}">Want to meet Federico?</div>
-    <div style="padding-top:6px;font-family:${SANS};font-size:15px;line-height:1.55;color:${BODY}">Reply to this email and I’ll make the intro.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${CARD}" style="background:${CARD};border:1px solid ${LINE};border-radius:14px"><tr><td style="padding:26px 22px 18px">
+    <div style="font-family:${SANS};font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-0.4px;color:${INK}">Want to meet Federico?</div>
+    <div style="padding:8px 0 16px;font-family:${SANS};font-size:15px;line-height:1.6;color:${BODY}">Calls with our founders are reserved for ${strong('Gold and Title partners')} of Project18 Europe.</div>
+    <div style="padding:0 0 6px;font-family:${SANS};font-size:15px;line-height:1.6;color:${BODY}">Partners make ${strong('Barcelona 2027')} possible: one weekend in April 2027 where 30 to 40 selected founders under 18 from across Europe meet, build and learn together. Partner support covers their travel, accommodation and the weekend itself, so it costs selected founders nothing.</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 20px">
+      ${tier('Title partner', '€15,000', 'Introduction to all 30–40 selected founders, plus a keynote or workshop slot.')}
+      ${tier('Gold partner', '€7,500', 'Meet the founders, plus a panel or workshop at Barcelona 2027.')}
+      ${tier('Supporting partner', '€3,000', 'Access to the founder community and your logo on our site and event.', true)}
+    </table>
+    ${button(CALENDAR_URL, 'Book 15 minutes with me &rarr;', true)}
+    ${button(PARTNERS_URL, 'Barcelona 2027 partnerships &rarr;', false)}
   </td></tr></table>
 
   ${label('About Project18 Europe')}
@@ -145,8 +145,7 @@ a{color:${INK}}
 
 <tr><td class="pad" bgcolor="#050505" align="center" style="background:#050505;padding:40px 40px 34px;text-align:center">
   <a href="${SITE}" style="display:inline-block"><img src="${SITE}/email-logo.png" width="72" height="32" alt="Project18 Europe" style="display:block;margin:0 auto;border:0;width:72px;height:32px"></a>
-  <div style="padding-top:12px;font-family:${SANS};font-size:11px;font-weight:600;letter-spacing:3.5px;color:#ffffff">PROJECT18 EUROPE</div>
-  <a href="${CALENDAR_URL}" style="display:block;margin-top:26px;font-family:${SANS};font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-0.4px;color:#ffffff;text-decoration:none">Be here: <span style="text-decoration:underline">book a call with me &rarr;</span></a>
+  <a href="${CALENDAR_URL}" style="display:block;margin-top:24px;font-family:${SANS};font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-0.4px;color:#ffffff;text-decoration:none">Be here: <span style="text-decoration:underline">book a call with me &rarr;</span></a>
   <div style="padding-top:26px;font-family:${SANS};font-size:12px;line-height:1.7;color:#8f8b83">
     <a href="${SITE}" style="color:#bdb9b0">project18.eu</a> &nbsp;·&nbsp; <a href="${PARTNERS_URL}" style="color:#bdb9b0">Barcelona 2027 partnerships</a><br>
     Reply “stop” and I’m gone.
@@ -159,43 +158,46 @@ const text = `PROJECT18 EUROPE · THE FRIDAY BRIEFING
 Friday, December 18, 2026 · Issue 001
 
 ${SUBJECT}
-Federico Fassio wants satellites to tell ships where to go, not just send pictures home.
+Meet Federico Fassio, a 16-year-old from Turin who builds things that have to work on their own.
 3 min read
 
 Welcome to the first Project18 Friday Briefing.
 
-Every Friday, I’ll introduce you to one exceptional European founder under 18: what they’re building, what they’ve already shipped, and why I think they’re worth your attention.
+Every Friday, I’ll introduce you to one exceptional European founder under 18: who they are, what they’ve already built, and why I think they’re worth your attention.
 
 One founder. Three minutes. Every Friday.
 
-FEDERICO FASSIO · 16 · Turin, Italy · Space Eagle
-14: Builds his first rocket, at his desk.
-15: Designs Seeker-One in simulation, the first rocket of his Seeker programme.
-16: 1st place at ESA Φ-lab’s EO Makerspace Hackathon with IceRoute.
-Now: Egida, built on IceRoute, is selected by Silicon Valley Study Tour.
+WHO HE IS: 16, from Turin, and already shipping
+Federico Fassio is 16 and studies at Liceo Scientifico Galileo Ferraris in Turin. Ask him what he does and he keeps it simple: “I build things that have to work on their own.”
+Almost everything you’re about to read, he did at 16, alongside school.
 
-THE PROBLEM: Ice charts arrive hours late
-The Arctic is a map that won’t sit still. Sea ice shifts from week to week, so the shortest line on the chart is rarely the route a ship can actually take.
-Ships rely on ice charts built from satellite radar. But today the satellite sees the ice, sends tens of megabytes of raw data to the ground, and the scene is processed there. By the time the chart reaches the bridge, it’s hours old.
+WHERE IT STARTED: A rocket on his desk at 14
+Federico built his first rocket at 14, at his desk. It wasn’t a one-off. It turned into the Seeker programme: rockets he designs in simulation, instruments, flies and recovers.
+By Seeker-II, he was flying a flight computer he had designed himself, with live radio telemetry.
 
-WHAT HE’S BUILDING: Send the answer, not the data
-Federico’s project, IceRoute, moves that step into orbit. A 2 MB neural network runs on the satellite, reads the radar scene and maps the ice. It then applies the IMO’s POLARIS rules to work out where a specific ship is allowed to go, and computes the fastest legal route.
-Instead of 55 MB of radar, the satellite sends down 148 KB: the ice map and the route. The route alone is 431 bytes.
-90.6% ice/water accuracy · 439:1 less data sent down · 2 MB AI model on board.
-The next step is Egida. It takes the same ice map and looks for the route that burns the least fuel rather than the shortest one, with the result in hours, tonnes of fuel, CO₂ and EU ETS cost. It was selected by Silicon Valley Study Tour at their hackathon in Verbania.
+WHAT HE’S DOING NOW: From rockets to satellites
+In February 2026 he joined Space Eagle, a student rocketry team in Turin that builds everything in house, from propulsion to avionics. Six months later, he was running both of its CubeSat projects.
+One of them, IceRoute, puts AI on a satellite to map Arctic sea ice and send ships a ready-made route instead of raw radar data. With it, his team took 1st place at ESA Φ-lab’s EO Makerspace Hackathon.
+Then he did what most people wouldn’t: he wrote the entire software stack on his own. Around 25,000 lines of Python and more than 600 tests.
 
-HOW HE GOT HERE: Built, flown, recovered
-Federico built his first rocket at 14, on his desk. A year later came Seeker-One, designed in simulation. Seeker-II now carries a flight computer he designed himself, with live radio telemetry.
-Today he’s project manager of the CubeSat projects at Space Eagle, a student rocketry team in Turin that builds everything in house, from propulsion to avionics. After the ESA win, he wrote IceRoute’s entire software stack on his own: around 25,000 lines of Python and more than 600 tests.
-Alongside school, he co-founded YET, a 150-member club for young builders from Turin to Rome, and has passed 10 million views documenting what he builds online. He’s also one of the first founders selected into Project18 Europe.
+BEYOND THE LAB: He brings people with him
+Federico doesn’t build alone. He co-founded YET, a club for young people who are building something, now 150 members from Turin to Rome. He also co-founded EdUnity, a free AI study platform for students with learning disabilities, with more than a thousand users and 2nd place nationally at Fin4Teen.
+He came 2nd at hackTurin with a project four of them built in a weekend, and has passed 10 million views documenting what he builds online. He’s also one of the first founders selected into Project18 Europe.
 
-WHY WE’RE WATCHING: He measures everything
-Plenty of teenagers are interested in space. Very few write down every engineering decision next to the measurement that settled it.
-What stands out is the progression: a rocket on a desk at 14, his own flight computer, then an ESA-winning system aimed at a specific industrial problem at 16. He starts from a real physical problem and keeps going until something runs.
-To be clear, it’s early. IceRoute hasn’t flown yet, Egida’s fuel figures are modelled assumptions rather than measurements, and the commercial case still has to be proven.
+WHY WE’RE WATCHING: A rare combination
+Plenty of teenagers are interested in space. Very few build the hardware, write the software and get other people to build with them.
+What stands out about Federico is how he works. He starts from a real physical problem, keeps going until something runs, and writes down every engineering decision next to the measurement that settled it.
+To be clear, it’s early. IceRoute hasn’t flown yet, and none of his projects has proven a commercial path.
 That’s exactly why he opens this series. The point of this briefing isn’t to introduce founders once their success is obvious. It’s to find them while their stories are still being written.
 
-Want to meet Federico? Reply to this email and I’ll make the intro.
+WANT TO MEET FEDERICO?
+Calls with our founders are reserved for Gold and Title partners of Project18 Europe.
+Partners make Barcelona 2027 possible: one weekend in April 2027 where 30 to 40 selected founders under 18 from across Europe meet, build and learn together. Partner support covers their travel, accommodation and the weekend itself, so it costs selected founders nothing.
+- Title partner (€15,000): introduction to all 30–40 selected founders, plus a keynote or workshop slot.
+- Gold partner (€7,500): meet the founders, plus a panel or workshop at Barcelona 2027.
+- Supporting partner (€3,000): access to the founder community and your logo on our site and event.
+Book 15 minutes with me: ${CALENDAR_URL}
+Barcelona 2027 partnerships: ${PARTNERS_URL}
 
 ABOUT PROJECT18 EUROPE
 In case this is the first email you’ve received from me: Project18 Europe is a selective network for Europe’s most exceptional founders under 18. 100+ applications in our first month · ambassadors in 7 countries · $12K grant from Emergent Ventures · first gathering in Barcelona in April 2027.
