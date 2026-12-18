@@ -9,7 +9,6 @@ const SUBJECT = 'From launching rockets at 14 to putting AI in orbit at 16';
 const PREHEADER = 'The Friday Briefing #001: Federico Fassio, 16, wants satellites to send ships an answer, not raw data.';
 
 const SANS = "Inter,-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-const DISPLAY = "'Instrument Serif',Georgia,'Times New Roman',serif";
 const INK = '#111111';
 const BODY = '#3a3a3a';
 const MUTED = '#86827a';
@@ -29,14 +28,14 @@ const photo = (file, alt, caption, ratio) => `<table role="presentation" width="
 </td></tr><tr><td align="center" style="padding-top:10px;font-family:${SANS};font-size:13px;line-height:1.5;color:${MUTED}">${caption}</td></tr></table>`;
 
 const quote = text => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 32px"><tr>
-<td style="border-left:3px solid ${INK};padding:2px 0 2px 20px;font-family:${DISPLAY};font-size:25px;line-height:1.35;font-style:italic;color:${INK}">${text}</td></tr></table>`;
+<td style="border-left:3px solid ${INK};padding:2px 0 2px 20px;font-family:${SANS};font-size:21px;line-height:1.45;font-weight:600;letter-spacing:-0.3px;color:${INK}">${text}</td></tr></table>`;
 
 const milestone = (age, text, last) => `<tr>
-<td valign="top" width="64" style="padding-right:12px;padding-left:0;padding-top:0;padding-bottom:${last ? 0 : 16}px;font-family:${DISPLAY};font-size:28px;line-height:1;color:${INK}">${age}</td>
+<td valign="top" width="64" style="padding-right:12px;padding-left:0;padding-top:0;padding-bottom:${last ? 0 : 16}px;font-family:${SANS};font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-0.5px;color:${INK}">${age}</td>
 <td valign="top" style="padding:3px 0 ${last ? 0 : 16}px;font-family:${SANS};font-size:15px;line-height:1.55;color:${BODY}">${text}</td></tr>`;
 
 const metric = (value, text) => `<td valign="top" width="33%" align="center" style="padding:18px 6px">
-<div style="font-family:${DISPLAY};font-size:30px;line-height:1;color:${INK}">${value}</div>
+<div style="font-family:${SANS};font-size:26px;line-height:1;font-weight:700;letter-spacing:-0.8px;color:${INK}">${value}</div>
 <div style="padding-top:8px;font-family:${SANS};font-size:12px;line-height:1.4;color:${MUTED}">${text}</div></td>`;
 
 const stat = (value, text) => `<td valign="top" width="50%" style="padding:10px 10px 10px 0;font-family:${SANS};font-size:13px;line-height:1.45;color:${MUTED}">
@@ -46,14 +45,14 @@ const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">
 <title>${SUBJECT}</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 a{color:${INK}}
 @media (max-width:620px){
   .outer{padding:0!important}
   .card{border-radius:0!important}
   .pad{padding-left:24px!important;padding-right:24px!important}
-  .title{font-size:34px!important}
+  .title{font-size:31px!important;letter-spacing:-0.9px!important}
   .p{font-size:17px!important;line-height:1.7!important}
   .h2{font-size:23px!important}
 }
@@ -68,12 +67,12 @@ a{color:${INK}}
     <td valign="middle" style="padding-right:12px"><img src="${SITE}/email-logo.png" width="56" height="25" alt="" style="display:block;border:0;width:56px;height:25px"></td>
     <td valign="middle" style="font-family:${SANS};font-size:11px;font-weight:600;letter-spacing:3.5px;color:#ffffff">PROJECT18 EUROPE</td>
   </tr></table>
-  <div style="padding-top:28px;font-family:${DISPLAY};font-size:42px;line-height:1;color:#ffffff">The Friday <em>Briefing</em></div>
+  <div style="padding-top:28px;font-family:${SANS};font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-1px;color:#ffffff">The Friday Briefing</div>
   <div style="padding-top:12px;font-family:${SANS};font-size:13px;color:#9a968e">Friday, December 18, 2026 &nbsp;·&nbsp; Issue 001</div>
 </td></tr>
 
 <tr><td class="pad" style="padding:44px 40px 12px">
-  <h1 class="title" style="margin:0 0 16px;font-family:${DISPLAY};font-size:42px;line-height:1.08;font-weight:400;color:${INK}">From launching rockets at 14 to putting AI in orbit at 16</h1>
+  <h1 class="title" style="margin:0 0 16px;font-family:${SANS};font-size:38px;line-height:1.12;font-weight:800;letter-spacing:-1.2px;color:${INK}">From launching rockets at 14 to putting AI in orbit at 16</h1>
   <p style="margin:0 0 18px;font-family:${SANS};font-size:18px;line-height:1.55;color:${MUTED}">Federico Fassio wants satellites to tell ships where to go, not just send pictures home.</p>
   <p style="margin:0 0 28px;font-family:${SANS};font-size:13px;font-weight:600;letter-spacing:0.4px;color:${INK}">3 min read</p>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="height:1px;line-height:1px;font-size:0;background:${LINE}">&nbsp;</td></tr></table>
@@ -126,7 +125,7 @@ a{color:${INK}}
   ${quote('The point of this briefing isn’t to introduce founders once their success is obvious. It’s to find them while their stories are still being written.')}
 
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${CARD}" style="background:${CARD};border:1px solid ${LINE};border-radius:12px;margin:0 0 8px"><tr><td style="padding:22px">
-    <div style="font-family:${DISPLAY};font-size:24px;line-height:1.2;color:${INK}">Want to meet Federico?</div>
+    <div style="font-family:${SANS};font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-0.3px;color:${INK}">Want to meet Federico?</div>
     <div style="padding-top:6px;font-family:${SANS};font-size:15px;line-height:1.55;color:${BODY}">Reply to this email and I’ll make the intro.</div>
   </td></tr></table>
 
@@ -147,7 +146,7 @@ a{color:${INK}}
 <tr><td class="pad" bgcolor="#050505" align="center" style="background:#050505;padding:40px 40px 34px;text-align:center">
   <a href="${SITE}" style="display:inline-block"><img src="${SITE}/email-logo.png" width="72" height="32" alt="Project18 Europe" style="display:block;margin:0 auto;border:0;width:72px;height:32px"></a>
   <div style="padding-top:12px;font-family:${SANS};font-size:11px;font-weight:600;letter-spacing:3.5px;color:#ffffff">PROJECT18 EUROPE</div>
-  <a href="${CALENDAR_URL}" style="display:block;margin-top:26px;font-family:${DISPLAY};font-size:30px;line-height:1.2;color:#ffffff;text-decoration:none">Be here: <em style="text-decoration:underline">book a call with me &rarr;</em></a>
+  <a href="${CALENDAR_URL}" style="display:block;margin-top:26px;font-family:${SANS};font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-0.4px;color:#ffffff;text-decoration:none">Be here: <span style="text-decoration:underline">book a call with me &rarr;</span></a>
   <div style="padding-top:26px;font-family:${SANS};font-size:12px;line-height:1.7;color:#8f8b83">
     <a href="${SITE}" style="color:#bdb9b0">project18.eu</a> &nbsp;·&nbsp; <a href="${PARTNERS_URL}" style="color:#bdb9b0">Barcelona 2027 partnerships</a><br>
     Reply “stop” and I’m gone.
